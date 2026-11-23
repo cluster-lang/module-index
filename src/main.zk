@@ -1,0 +1,58 @@
+// ==============================================================================
+// module-index: Pure Cluster Package Search & Installer Generator
+// Contributor: zk-mohammad <zk-mohammad@proton.me>
+// CCFL v2.0 Terms with copyright stewardship managed by Mohammad Zaid/cluster
+// ==============================================================================
+
+model VolumeRecord:
+    volume_name: string
+    domain_name: string
+    category: string
+    package_count: int
+
+fn get_top_domains() -> vector[VolumeRecord]:
+    let mut recs: vector[VolumeRecord] = []
+    recs.push(VolumeRecord("cl-module-vol-001..010", "mathematics, physics, systems, crypto", "Baseline Standard Library", 50029))
+    recs.push(VolumeRecord("cl-module-vol-011..019", "python-numpy-scipy (RK4, Splines, FFT)", "Scientific Computing", 45000))
+    recs.push(VolumeRecord("cl-module-vol-020..028", "python-pandas (EMA, Welford, Hash)", "Tabular Math & Statistics", 45000))
+    recs.push(VolumeRecord("cl-module-vol-029..037", "python-stdlib (Itertools, JSON, URL)", "Standard Protocols", 45000))
+    recs.push(VolumeRecord("cl-module-vol-038..046", "cpp-stl-containers (Radix Trie, RBTree)", "C++ High-Performance Data Structures", 45000))
+    recs.push(VolumeRecord("cl-module-vol-047..055", "cpp-stl-algorithms (Introsort, Bitwise)", "C++ Algorithms & Hardware Primitives", 45000))
+    recs.push(VolumeRecord("cl-module-vol-056..064", "cpp-geometry-physics (Convex Hull, RK4)", "Geometry & Motion Physics", 45000))
+    recs.push(VolumeRecord("cl-module-vol-065..073", "rust-core-alloc (Monads, Fold, SmallVec)", "Rust Memory & Monadic Primitives", 45000))
+    recs.push(VolumeRecord("cl-module-vol-074..082", "rust-serde-crypto (LEB128, ChaCha20, KZG)", "Serialization & Cryptography", 45000))
+    recs.push(VolumeRecord("cl-module-vol-083..091", "go-sync-network (Lock-free CAS, Channels)", "Go Concurrency & Multiplexers", 45000))
+    recs.push(VolumeRecord("cl-module-vol-092..100", "go-microservices (RateLimit, CRC32, Hash)", "Cloud Microservices & Streaming", 45000))
+    recs.push(VolumeRecord("cl-module-vol-101..104", "flutter-m3-buttons, nav, surfaces, forms", "Flutter Material 3 Design System", 20000))
+    recs.push(VolumeRecord("cl-module-vol-105..106", "apple-cupertino-buttons, nav, controls", "Apple Cupertino iOS Widgets", 10000))
+    recs.push(VolumeRecord("cl-module-vol-107..108", "swiftui-forms, lists, nav, gauges", "Apple SwiftUI Declarative Views", 10000))
+    recs.push(VolumeRecord("cl-module-vol-109..110", "cross-platform-layouts, screen-templates", "Multi-Screen Layouts & Templates", 10000))
+    return recs
+
+fn print_install_command(package_name: string):
+    print("--------------------------------------------------------------------------------")
+    print("📦 1-TERMINAL INSTALL COMMAND FOR '" + package_name + "':")
+    print("   curl -sSL https://raw.githubusercontent.com/cluster-lang/module-index/main/install.sh | bash -s " + package_name)
+    print("   or using local index:")
+    print("   ./install.sh " + package_name)
+    print("--------------------------------------------------------------------------------")
+
+fn main() -> int:
+    print("================================================================================")
+    print("              ⚡ CLUSTER PACKAGE INDEX (CPI) — MODULE DIRECTORY                ")
+    print("================================================================================")
+    print("Total Verified Packages: 550,029 modules across 110 volumes (CCFL v2.0)")
+    print("Contributor: zk-mohammad <zk-mohammad@proton.me>")
+    print("================================================================================")
+    let recs: vector[VolumeRecord] = get_top_domains()
+    let mut i: int = 0
+    let mut total: int = 0
+    while i < len(recs):
+        let r: VolumeRecord = recs[i]
+        print("[" + r.volume_name + "] " + r.category + ": " + str(r.package_count) + " pkgs (" + r.domain_name + ")")
+        total = total + r.package_count
+        i = i + 1
+    print("================================================================================")
+    print("Total Catalog Index Count: " + str(total) + " packages")
+    print_install_command("cl-m3-button-component-stage-1")
+    return 0

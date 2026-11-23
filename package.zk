@@ -1,0 +1,8 @@
+package module_index:
+    name: "module-index"
+    version: "1.0.0"
+    authors: ["zk-mohammad <zk-mohammad@proton.me>"]
+    license: "CCFL-2.0"
+    description: "Cluster Package Index (CPI) Universal Registry Map: 550,000 Modules across 110 Volumes"
+    keywords: ["index", "cpi", "registry", "installer", "modules", "packages", "ai-agent"]
+    entry: "src/main.zk"
